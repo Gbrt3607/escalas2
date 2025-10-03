@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="fundo jpg.jpg" type="image/x-icon">
+</head>
+<body>
+      <header>
+    <h1>ESCALAS</h1>
+    <a href="datas.html">datas</a>
+    <a href="index.html">inicio</a>
+    <a href="professores.html">professor</a>
+  </header>
+    <label for="professor">Escolha um ajudante:</label>
+  <select id="professor" name="professor">
+    <option value="">-- Selecione --</option>
+    <option value="Amanda">Nicole</option>
+    <option value="Amanda">Roseli</option>
+    <option value="Claudia">Laryssa</option>
+    <option value="Fátima">Vinicius</option>
+    <option value="Fátima">Gustavo B.</option>
+    <option value="Kémolly">Bia</option>
+    <option value="Kémolly">Marina</option>
+    <option value="Adriana">Ester</option>
+    <option value="Luciana">Julio</option>
+  </select>
+
+  <div id="datasProfessor" style="margin-top:10px;"></div>
+ <script >
+   const escalas = {
+    "05-10": {
+      "01-06": "Professora: Amanda<br>Ajudantes(s): Nicole, Roseli <br><h3>O Rei atento (Rei Asa)",
+      "07-11": "Professora: Claudia<br>Ajudante(s): Laryssa R<br><h3>O Rei atento (Rei Asa )"
+    },
+    "19-10": {
+      "01-06": "Professora: Kémolly<br>Ajudante(s): Bia e Marina<br><h3>O Rei calmo (Rei Josafá)",
+      "07-11": "Professora: Adriana<br>Ajudante(s): Ester<br><h1> O Rei calmo (Rei Josafá)"
+    },
+    "26-10": {
+      "01-06": "Professora: Fátima<br>Ajudante(s): Vinicius e Gustavo<br><h3> O Rei Obediente (Rei Ezequial)",
+      "07-11": "Professora: Luciana<br>Ajudante(s): Júlio<br><h3> O Rei Obediente (Rei Ezequiel)"
+    },
+    "02-11": {
+      "01-06": "Professora: Amanda<br>Ajudantes(s): Nicole e Roseli<br><h3> O Rei Humilde ( Rei Josias)",
+      "07-11": "Professora: Claudia<br>Ajudante(s): Laryssa R<br><h3> O Rei Humilde (Rei Josias)</h3"
+    },
+    "09-11": {
+      "01-06": "Professora: Kémolly<br>Ajudante(s): Bia e Marina<br><h3>A Rainha corajosa (Rainha Ester)",
+      "07-11": "Professora: Adriana<br>Ajudante(s): Ester<br><h3>A Rainha corajosa (Rainha Ester)</h3>"
+    },
+    "16-11": {
+      "01-06": "Professora: Fátima<br>Ajudante(s): Vinicius e Gustavo<br><h3>O Rei amoroso (Jesus)</h3>",
+      "07-11": "Professora: Luciana<br>Ajudante(s): Júlio<br><h3>O Rei amoroso (Jesus)</h3>"
+    },
+    "23-11": {
+      "01-06": "Professora: Amanda<br>Ajudantes(s): Nicole, Roseli",
+      "07-11": "Professora: Claudia<br>Ajudante(s): Laryssa R"
+    },
+    "30-11": {
+      "01-06": "Professora: Kémolly<br>Ajudante(s): Bia e Marina",
+      "07-11": "Professora: Adriana<br>Ajudante(s): Ester"
+    },
+    "07-12": {
+      "01-06": "Professora: Fátima<br>Ajudante(s): Vinicius e Gustavo",
+      "07-11": "Professora: Luciana<br>Ajudante(s): Júlio"
+
+      }
+    };
+    const selectProfessor = document.getElementById('professor');
+const datasProfessorDiv = document.getElementById('datasProfessor');
+
+selectProfessor.addEventListener('change', function () {
+  const professorSelecionado = this.value;
+  datasProfessorDiv.innerHTML = ''; // limpa o conteúdo anterior
+
+  if (!professorSelecionado) {
+    datasProfessorDiv.innerHTML = '<p>Nenhum professor selecionado.</p>';
+    return;
+  }
+
+  let html = `<h3>Escalas da professora ${professorSelecionado}:</h3>`;
+  let encontrouAlguma = false;
+
+  for (const data in escalas) {
+    const faixas = escalas[data];
+    for (const idade in faixas) {
+      const texto = faixas[idade];
+
+      if (texto.includes(`Professora: ${professorSelecionado}`)) {
+        encontrouAlguma = true;
+        html += `
+          <div style="margin-top: 15px;">
+            <strong>Data:</strong> ${data}<br>
+            <strong>Faixa Etária:</strong> ${idade}<br>
+            ${texto}
+          </div>
+          <hr>
+        `;
+      }
+    }
+  }
+
+  if (!encontrouAlguma) {
+    html += `<p>Essa professora não está escalada.</p>`;
+  }
+
+  datasProfessorDiv.innerHTML = html;
+});
+
+
+  // Inicializa a função que exibe a próxima aula e filtra datas
+  exibirProximaAula();
+  </script>
+
+   <footer>
+    <div class="footer-container">
+      <p>© 2025 Escalas Departamento Infantil. Todos os direitos reservados.</p>
+      <nav class="footer-nav">
+        <a href="#">Home</a>
+        <a href="#">Eventos</a>
+        <a href="#">Contato</a>
+        <a href="#">Sobre</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

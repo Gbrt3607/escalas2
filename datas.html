@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>datas</title>
+    <link rel="stylesheet" href="datas.css">
+     <link rel="icon" href="fundo jpg.jpg" type="image/x-icon">
+</head>
+<body>
+    <header>
+    <h1>ESCALAS</h1>
+    <a href="index.html">inicio</a>
+    <a href="professores.html">professores</a>
+    <a href="ajudantes.html">ajudantes</a>
+  </header>
+     <label for="data">Escolha uma data:</label>
+  <select id="data" name="data">
+    <option value="">-- Selecione --</option>
+    <option value="21-09">21/09</option>
+    <option value="28-09">28/09</option>
+    <option value="05-10">05/10</option>
+    <option value="12-10">12/10: Culto Especial: Dia das Crianças</option>
+    <option value="19-10">19/10</option>
+    <option value="26-10">26/10</option>
+    <option value="02-11">02/11</option>
+    <option value="09-11">09/11</option>
+    <option value="16-11">16/11</option>
+    <option value="23-11">23/11</option>
+    <option value="30-11">30/11</option>
+    <option value="07-12">07/12</option>
+    <option value="14-12">14/12: Culto especial de Encerramento</option>
+    <option value="21-12 á 04-01">Férias</option>
+  </select>
+
+  <!-- Faixa etária que aparece após escolher data -->
+  <div id="idadePorDataContainer" style="display: none; margin-top:10px;">
+    <label for="idadePorData">Escolha faixa de idade:</label>
+    <select id="idadePorData" name="idadePorData">
+      <option value="">-- Selecione --</option>
+      <option value="01-06">01-06</option>
+      <option value="07-11">07-11</option>
+    </select>
+  </div>
+  <div id="detalhesDataIdade" style="margin-top:10px;"></div>
+  <script>
+  // Escala por data e idade
+  const selectData = document.getElementById('data');
+  const idadePorDataContainer = document.getElementById('idadePorDataContainer');
+  const selectIdadePorData = document.getElementById('idadePorData');
+  const detalhesDataIdade = document.getElementById('detalhesDataIdade');
+
+  const escalas = {
+    "14-09": {
+     "01-06": "Professora: Amanda<br>Ajudantes: Nicole, Roseli <br> <h3> O Rei zeloso(Rei Salomão) </h3>Versiculo base: 1 Reis 10.9a 'Bendito seja o Senhor teu Deus, que se agradou de ti' <br> <h3>1 Reis 6:1-38—2 Crônicas 1 a 7 </h3>A Criança deve: Aprender o que é ser zeloso. <br> Entender que todo cristão deve ser zeloso. <br> Cuidar das suas coisas e das coisas de Deus, pois assim podem fazer com que muitos vejam que são diferentes e assim nosso Deus é glorificado através de seu cuidado",
+     "07-11": "Professora: Claudia<br>Ajudante: Laryssa R.<br> <h3> O Rei zeloso (Rei Salomão) </h3>Versiculo base: 1 Reis 10.9a 'Bendito seja o Senhor teu Deus, que se agradou de ti' <br> <h3>1 Reis 6:1-38—2 Crônicas 1 a 7 </h3>A Criança deve: Aprender o que é ser zeloso. <br> Entender que todo cristão deve ser zeloso. <br> Cuidar das suas coisas e das coisas de Deus, pois assim podem fazer com que muitos vejam que são diferentes e assim nosso Deus é glorificado através de seu cuidado",
+    },
+    "21-09": {
+      "01-06": "Professora: Kémolly<br>Ajudante(s): Bia e Marina.<br><h3>Uma rainha gentil (Rainha de Sabá)</h3> Versiculo base: 1 Reis 10.9a 'Bendito seja o Senhor teu Deus, que se agradou de ti' <br> <h3>2 Crônicas 9.1-12 - 1 reis 10.1-13 - Lucas 11.31 </h3>A Criança deve: Entender o significado de gentileza e humildade <br>Portar-se com humildade, tratando a todos conforme o amor e a graça de Deus.Compreender que Ser gentil e humilde pode nos ensinar, a adorar, reconhecer e reverenciar o Senhor Deus",
+      "07-11": "Professora: Adriana<br>Ajudante(s): Ester.<br><h3>Uma rainha gentil (Rainha de Sabá)</h3>Versiculo base: 1 Reis 10.9a 'Bendito seja o Senhor teu Deus, que se agradou de ti' <br> <h3>2 Crônicas 9.1-12 - 1 reis 10.1-13 - Lucas 11.31 </h3>A Criança deve: Entender o significado de gentileza e humildade <br>Portar-se com humildade, tratando a todos conforme o amor e a graça de Deus.Compreender que Ser gentil e humilde pode nos ensinar, a adorar, reconhecer e reverenciar o Senhor Deus"
+    },
+    "28-09": {
+      "01-06": "Professora: Fátima<br>Ajudante(s): Vinicius e Gustavo<br><h3>Uma rainha gentil (Rainha de Sabá)</h3>Versiculo base: Tiago 1:22 'Sejam praticantes da palavra, e não apenas ovintes, enganado vocês mesmos' <br><h3> 2 Crônicas capítulo 14 e 15 </h3>A Criança deve: Endenter o significado de Atento<br> Saber que precisa ouvir e praticar a palavra de Deus, cumprindo-a no seu dia a dia. Fugir das coisas erradas ou que a conduz ao ero, uma vez que pratica a palavra",
+      "07-11": "Professora: Luciana<br>Ajudante(s): Júlio<br><h3>Uma rainha gentil (Rainha de Sabá)</h3>Versiculo base: Tiago 1:22 'Sejam praticantes da palavra, e não apenas ovintes, enganado vocês mesmos' <br> <h3>2 Crônicas capítulo 14 e 15 </h3>A Criança deve: Endenter o significado de Atento<br> Saber que precisa ouvir e praticar a palavra de Deus, cumprindo-a no seu dia a dia. Fugir das coisas erradas ou que a conduz ao ero, uma vez que pratica a palavra"
+    },
+    "05-10": {
+      "01-06": "Professora: Amanda<br>Ajudantes(s): Nicole, Roseli<br><h3>O Rei atento (Rei Asa)</h3>Versiculo base:Tiago 1:22 'Sejam praticantes da palavra, e não apenas ovintes, enganado vocês mesmos'<br><h3> 2 Crônicas capítulos 17-20<h3> A Criança deve: Saber o que significaa ser calmo <br> Entender que só temos calma em meio ás dificuldades quando cremos e dependemos de Jesus. Aprender a compartilhar com Deus os seus temores e preucupações, para experimentar o seu cuidado. ",
+      "07-11": "Professora: Claudia<br>Ajudante(s): Laryssa R<br><h3>O Rei atento (Rei Asa )</h3>Versiculo base:Tiago 1:22 'Sejam praticantes da palavra, e não apenas ovintes, enganado vocês mesmos' <br><h3>2 Crônicas capítulos 17-20 </h3>A Criança deve: Saber o que significaa ser calmo <br> Entender que só temos calma em meio ás dificuldades quando cremos e dependemos de Jesus. Aprender a compartilhar com Deus os seus temores e preucupações, para experimentar o seu cuidado. "
+    },
+    "19-10": {
+      "01-06": "Professora: Kémolly<br>Ajudante(s): Bia e Marina<br><h3>O Rei calmo (Rei Josafá)</h3>Versiculo base:Tiago 1:22 'Sejam praticantes da palavra, e não apenas ovintes, enganado vocês mesmos' <h3>2 Crônicas, capítulo 29 a 32 - 2 Reis 20.1-11 - Isaías 38.1-8 </h3>A Criança deve: Saber o significado de obediência. <br> Entender que não é necessário concordar para obedecer <br> Compreender que obediência não é opção, é mandamento! Descorir que Obedecer a Deus é o caminho mais fácil para a felicidade, pois atrai bençãos",
+      "07-11": "Professora: Adriana<br>Ajudante(s): Ester<br><h1> O Rei calmo (Rei Josafá)</h1>Versiculo base: Tiago 1:22 'Sejam praticantes da palavra, e não apenas ovintes, enganado vocês mesmos' <h1>2 Crônicas, capítulo 29 a 32 - 2 Reis 20.1-11 - Isaías 38.1-8</h1> A Criança deve: Saber o significado de obediência. <br> Entender que não é necessário concordar para obedecer <br> Compreender que obediência não é opção, é mandamento! Descorir que Obedecer a Deus é o caminho mais fácil para a felicidade, pois atrai bençãos "
+    },
+    "26-10": {
+      "01-06": "Professora: Fátima<br>Ajudante(s): Vinicius e Gustavo<br><h3> O Rei Obediente (Rei Ezequial)</h3>Versiculo base: Naum 1:7 'O Senhor é bom, um refúgio m tempos de angústia. Ele protege os que nele confiam ' <h3>2 Reis capítulo 21 a 23 -- 2 Crônicas 33.34 </h3>A Criança deve: Entender o que é humildade <br> Reconhecer suaslimitações e fraquezas. Aceitar os conselhos e rientações da palavra de Deus e da pessoa idôneas",
+      "07-11": "Professora: Luciana<br>Ajudante(s): Júlio<br><h3> O Rei Obediente (Rei Ezequiel)</h3>Versiculo base: Naum 1:7 'O Senhor é bom, um refúgio m tempos de angústia. Ele protege os que nele confiam '  <h3>2 Reis capítulo 21 a 23 -- 2 Crônicas 33.34 </h3>A Criança deve: Entender o que é humildade <br> Reconhecer suaslimitações e fraquezas. Aceitar os conselhos e rientações da palavra de Deus e da pessoa idôneas"
+    },
+    "02-11": {
+      "01-06": "Professora: Amanda<br>Ajudantes(s): Nicole e Roseli<br><h3> O Rei Humilde ( Rei Josias) </h3>Naum 1:7 'O Senhor é bom, um refúgio m tempos de angústia. Ele protege os que nele confiam ' <h1>Ester Capítulos 4 a 8 </h3>A Criança deve: Entender que a coragem é resultado de confiar no Senhor. <br> Desejar confiar no Senhor e entregar a Ele seu futuro <br> Saber que nem sempre entenderá o que acontece, mas Deus sabe de todas as coisas e está no controle. Ter convicção de que somos corajosos quando confiamos que o Senhor cuida de nosso futuro e, por isso o entregamos a Ele",
+      "07-11": "Professora: Claudia<br>Ajudante(s): Laryssa R<br><h3> O Rei Humilde (Rei Josias)</h1>Naum 1:7 'O Senhor é bom, um refúgio m tempos de angústia. Ele protege os que nele confiam ' <h3>Ester Capítulos 4 a 8 </h3>A Criança deve: Entender que a coragem é resultado de confiar no Senhor. <br> Desejar confiar no Senhor e entregar a Ele seu futuro <br> Saber que nem sempre entenderá o que acontece, mas Deus sabe de todas as coisas e está no controle. Ter convicção de que somos corajosos quando confiamos que o Senhor cuida de nosso futuro e, por isso o entregamos a Ele"
+    },
+    "09-11": {
+      "01-06": "Professora: Kémolly<br>Ajudante(s): Bia e Marina<br><h3>A Rainha corajosa (Rainha Ester)</h1> Versiculo base:1 João 4.19 'Nós o amamos a ele porque ele nos amou primeiro' <h3>BASE BÍBLICA - Consultar a Lição</h3> A Criança deve: Saber que não fomos inoentes de nossos pecados, Jesus recebeu o nosso castigo <br> Identificar a transformção que aconteceu em sua vida ao receber Jesus como Salvador <br> Entender que ao recebermos Jesus como Salvador sentirmos amor verdadeio por Ele, Perceber que a partir deste fato, amaremos ás pessoas, porque Jesus as ama e sacrificou-se por Elas, quem não ama o próximo, não ama a Deus",
+      "07-11": "Professora: Adriana<br>Ajudante(s): Ester<br><h3>A Rainha corajosa (Rainha Ester)</h3>Versiculo base:1 João 4.19 'Nós o amamos a ele porque ele nos amou primeiro' <h3>BASE BÍBLICA - Consultar a Lição</h3> A Criança deve: Saber que não fomos inoentes de nossos pecados, Jesus recebeu o nosso castigo <br> Identificar a transformção que aconteceu em sua vida ao receber Jesus como Salvador <br> Entender que ao recebermos Jesus como Salvador sentirmos amor verdadeio por Ele, Perceber que a partir deste fato, amaremos ás pessoas, porque Jesus as ama e sacrificou-se por Elas, quem não ama o próximo, não ama a Deus"
+    },
+    "16-11": {
+      "01-06": "Professora: Fátima<br>Ajudante(s): Vinicius<br><h3>O Rei amoroso (Jesus)</h3>",
+      "07-11": "Professora: Luciana<br>Ajudante(s): Júlio<br><h3>O Rei amoroso (Jesus)</h3>"
+    },
+    "23-11": {
+      "01-06": "Professora: Amanda<br>Ajudantes(s): Nicole, Roseli e Gustavo",
+      "07-11": "Professora: Claudia<br>Ajudante(s): Laryssa R"
+    },
+    "30-11": {
+      "01-06": "Professora: Kémolly<br>Ajudante(s): Bia e Marina",
+      "07-11": "Professora: Adriana<br>Ajudante(s): Ester"
+    },
+    "07-12": {
+      "01-06": "Professora: Fátima<br>Ajudante(s): Vinicius",
+      "07-11": "Professora: Luciana<br>Ajudante(s): Júlio"
+    }
+  };
+
+  // Quando uma data for selecionada, mostra faixa etária e reseta detalhes
+  selectData.addEventListener('change', function () {
+    const dataSelecionada = this.value;
+    if (dataSelecionada && escalas[dataSelecionada]) {
+      idadePorDataContainer.style.display = 'block';
+      detalhesDataIdade.innerHTML = '';
+      selectIdadePorData.value = '';
+    } else {
+      idadePorDataContainer.style.display = 'none';
+      detalhesDataIdade.innerHTML = '';
+    }
+  });
+  selectIdadePorData.addEventListener('change', function () {
+    const dataSelecionada = selectData.value;
+    const idadeSelecionada = this.value;
+
+    if (
+      dataSelecionada &&
+      idadeSelecionada &&
+      escalas[dataSelecionada] &&
+      escalas[dataSelecionada][idadeSelecionada]
+    ) {
+      detalhesDataIdade.innerHTML = escalas[dataSelecionada][idadeSelecionada];
+      detalhesDataIdade.style.display = 'block';
+    } else {
+      detalhesDataIdade.innerHTML = '';
+      detalhesDataIdade.style.display = 'none';
+    }
+  }
+);
+  </script>
+ <footer>
+  <p>© 2025 Escalas Departamento Infantil. Todos os direitos reservados.</p>
+</footer>
+</body>
+</html>
